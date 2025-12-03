@@ -7,6 +7,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import utils.PropertyReader;
+
 //import utils.PropertyReader;
 
 public class AmazonHomePage {
@@ -16,14 +18,14 @@ public class AmazonHomePage {
 	private By prodCatagoryDrop = By.id("searchDropdownBox");
 	private By searchButton = By.id("nav-search-submit-button");
 	private By searchResult = By.xpath("(//h2[@class='a-size-base a-spacing-small a-spacing-top-small a-text-normal']/span)[1]");
-	//private String sURL = PropertyReader.readDataFromPropertyFile("environment", "amazon");
+	private String sURL = PropertyReader.readDataFromPropertyFile("environment", "amazon");
 	
 	public AmazonHomePage(WebDriver driver) {
 		this.driver = driver;
 	}
 	
 	public void navigateURL() {
-		//driver.navigate().to(sURL);
+		driver.navigate().to(sURL);
 		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30)); 
 		} 
@@ -39,7 +41,7 @@ public class AmazonHomePage {
 		WebElement oDropDown;
 		oDropDown = driver.findElement(prodCatagoryDrop);
 		Select oSelect = new Select(oDropDown);
-		oSelect.selectByVisibleText(prodCat);
+		oSelect.selectByValue(prodCat);
 	}
 	
 	public void clickSearchButton() {

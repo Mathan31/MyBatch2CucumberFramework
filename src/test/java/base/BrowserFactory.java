@@ -5,10 +5,10 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
-public class BrowserBase {
+public class BrowserFactory {
 
-	public static WebDriver driver;
-	public static int iBrowserType = 5;
+	public WebDriver driver;
+	public int iBrowserType = 5;
 
 	public WebDriver invokeBrowser() {
 		if (driver == null) {

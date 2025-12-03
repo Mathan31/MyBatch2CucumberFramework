@@ -7,6 +7,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import utils.PropertyReader;
+
 public class EbayHomePage {
 	/**
 	 * 1. Each Application page should map to Java Class
@@ -19,13 +21,14 @@ public class EbayHomePage {
 	private By prodCatagoryDrop = By.id("gh-cat");
 	private By searchButton = By.xpath("//span[text()='Search']");
 	private By searchResult = By.xpath("(//h1[@class='srp-controls__count-heading']/span)[1]");
+	private String sURL = PropertyReader.readDataFromPropertyFile("environment", "ebay");
 	
 	public EbayHomePage(WebDriver driver) {
 		this.driver = driver;
 	}
 	
 	public void navigateToEbay() {
-		//driver.get(sURL);
+		driver.get(sURL);
 		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		}
