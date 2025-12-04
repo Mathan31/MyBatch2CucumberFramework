@@ -3,7 +3,7 @@ package base;
 import pages.PageObjectManager;
 
 public class PicoTestContext {
-	
+	// POJO Class
 	private BrowserFactory browserFactory;
 	private PageObjectManager pageObjectManager;
 	
